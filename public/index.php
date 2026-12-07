@@ -27,7 +27,7 @@ if (
     && in_array($request->getMethod(), ['GET', 'HEAD'], true)
     && HomepageMaintenance::enabled()
 ) {
-    (new Response('Service temporarily unavailable.', Response::HTTP_SERVICE_UNAVAILABLE, [
+    (new Response('Service Unavailable', Response::HTTP_SERVICE_UNAVAILABLE, [
         'Content-Type' => 'text/plain; charset=UTF-8',
         'Cache-Control' => 'no-store',
     ]))->prepare($request)->send();
