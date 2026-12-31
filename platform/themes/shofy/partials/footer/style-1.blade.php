@@ -6,7 +6,6 @@
 {!! dynamic_sidebar('footer_top_sidebar') !!}
 
 <footer>
-    {!! Theme::partial('footer.store-phone') !!}
     <div class="tp-footer-area">
         @if($footerPrimarySidebar)
             <div class="tp-footer-top">
@@ -28,5 +27,6 @@
                 </div>
             </div>
         @endif
+        {!! Theme::partial('footer.store-phone') !!}
     </div>
 </footer>

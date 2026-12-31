@@ -1,12 +1,14 @@
 @php
+    $storePhone = '';
     $footerStore = Theme::get('footerStore');
     if ($footerStore && str_starts_with($sidebar, 'footer_')) {
         $config['name'] = $footerStore->name;
         $config['phone'] = null;
+        $storePhone = trim(Theme::partial('footer.store-phone', ['inline' => true]));
         $config['email'] = MarketplaceHelper::hideStoreEmail() ? null : $footerStore->email;
         $config['address'] = MarketplaceHelper::hideStoreAddress() ? null : $footerStore->full_address;
 
-        if (! $config['email'] && ! $config['address']) {
+        if (! $storePhone && ! $config['email'] && ! $config['address']) {
             return;
         }
     }
@@ -16,6 +18,9 @@
     <div class="tp-footer-widget footer-col-4 mb-50">
         <h4 class="tp-footer-widget-title">{{ $config['name'] }}</h4>
         <div class="tp-footer-widget-content">
+            @if ($storePhone)
+                <div class="mb-3">{!! $storePhone !!}</div>
+            @endif
             @if($config['phone'])
                 <div class="tp-footer-talk mb-20">
                     <span>{{ $config['phone_label'] }}</span>

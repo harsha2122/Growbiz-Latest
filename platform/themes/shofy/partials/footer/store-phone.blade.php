@@ -1,6 +1,6 @@
 @php
     $store = Theme::get('footerStore');
-    if (! $store || MarketplaceHelper::hideStorePhoneNumber()) {
+    if (! $store || Theme::get('storePhoneRendered') || MarketplaceHelper::hideStorePhoneNumber()) {
         return;
     }
 
@@ -21,13 +21,17 @@
 @endphp
 
 @if ($numbers)
-    <div class="container d-flex flex-wrap justify-content-center gap-2 py-3">
+    @php Theme::set('storePhoneRendered', true); @endphp
+    <div @class(['tp-footer-contact', 'container py-3' => ! ($inline ?? false)])>
         @foreach ($numbers as $dial => $number)
-            <a href="tel:{{ $dial }}" class="btn btn-dark rounded-pill d-inline-flex align-items-center flex-wrap justify-content-center gap-2 px-4 py-2 fs-5">
-                <x-core::icon name="ti ti-phone" />
-                <span>{{ __('Call :store', ['store' => $store->name]) }}</span>
-                <strong dir="ltr">{{ $number }}</strong>
-            </a>
+            <div class="tp-footer-contact-item d-flex align-items-start">
+                <div class="tp-footer-contact-icon">
+                    <span><x-core::icon name="ti ti-phone" /></span>
+                </div>
+                <div class="tp-footer-contact-content">
+                    <p><a href="tel:{{ $dial }}" dir="ltr">{{ $number }}</a></p>
+                </div>
+            </div>
         @endforeach
     </div>
 @endif

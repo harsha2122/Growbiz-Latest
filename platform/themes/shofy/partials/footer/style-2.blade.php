@@ -1,7 +1,6 @@
 {!! dynamic_sidebar('footer_top_sidebar') !!}
 
 <footer>
-    {!! Theme::partial('footer.store-phone') !!}
     <div class="tp-footer-area tp-footer-style-2 tp-footer-style-primary">
         <div class="tp-footer-top pt-95 pb-40">
             <div class="container">
@@ -19,5 +18,6 @@
                 </div>
             </div>
         </div>
+        {!! Theme::partial('footer.store-phone') !!}
     </div>
 </footer>
