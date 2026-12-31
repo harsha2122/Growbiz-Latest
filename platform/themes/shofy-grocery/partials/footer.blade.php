@@ -1,6 +1,7 @@
 {!! dynamic_sidebar('footer_top_sidebar') !!}
 
 <footer>
+    {!! Theme::partial('footer.store-phone') !!}
     <div class="tp-footer-area tp-footer-style-2 tp-footer-style-5" style="background-color: #FFFFFF">
         <div class="tp-footer-top pt-95 pb-45">
             <div class="container">

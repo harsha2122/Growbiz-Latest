@@ -2,12 +2,11 @@
     $footerStore = Theme::get('footerStore');
     if ($footerStore && str_starts_with($sidebar, 'footer_')) {
         $config['name'] = $footerStore->name;
-        $config['phone_label'] = __('Phone');
-        $config['phone'] = MarketplaceHelper::hideStorePhoneNumber() ? null : $footerStore->phone;
+        $config['phone'] = null;
         $config['email'] = MarketplaceHelper::hideStoreEmail() ? null : $footerStore->email;
         $config['address'] = MarketplaceHelper::hideStoreAddress() ? null : $footerStore->full_address;
 
-        if (! $config['phone'] && ! $config['email'] && ! $config['address']) {
+        if (! $config['email'] && ! $config['address']) {
             return;
         }
     }
