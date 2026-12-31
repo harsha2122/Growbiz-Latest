@@ -1,6 +1,8 @@
 @php
     Theme::set('breadcrumbStyle', 'none');
     Theme::layout('full-width');
+    Theme::set('footerStore', $store);
+    \Botble\Widget\Facades\Widget::ignoreCaches([SiteContactWidget::class]);
 
     $coverImage = $store->cover_image;
 

@@ -1,3 +1,18 @@
+@php
+    $footerStore = Theme::get('footerStore');
+    if ($footerStore && str_starts_with($sidebar, 'footer_')) {
+        $config['name'] = $footerStore->name;
+        $config['phone_label'] = __('Phone');
+        $config['phone'] = MarketplaceHelper::hideStorePhoneNumber() ? null : $footerStore->phone;
+        $config['email'] = MarketplaceHelper::hideStoreEmail() ? null : $footerStore->email;
+        $config['address'] = MarketplaceHelper::hideStoreAddress() ? null : $footerStore->full_address;
+
+        if (! $config['phone'] && ! $config['email'] && ! $config['address']) {
+            return;
+        }
+    }
+@endphp
+
 <div class="col-xl-3 col-lg-3 col-md-4 col-sm-6">
     <div class="tp-footer-widget footer-col-4 mb-50">
         <h4 class="tp-footer-widget-title">{{ $config['name'] }}</h4>
